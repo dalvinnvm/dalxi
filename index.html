@@ -1,0 +1,3488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DALVIN. — Curiosity in Motion</title>
+  <meta name="description" content="Dalvin A. — Computer Science & Engineering Student. Exploring technology, experimenting with ideas, and building solutions that make a difference." />
+  <meta name="author" content="Dalvin A." />
+  <meta property="og:title" content="DALVIN. — Curiosity in Motion" />
+  <meta property="og:description" content="Computer Science & Engineering Student based in Bhadravathi, Karnataka, India." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================
+       THE HAZELNUT SPECTRUM — 10-SHADE COLOUR SYSTEM
+       =====================================================
+       Dark Roast      #1C1411   — deepest background
+       Espresso        #302019   — primary background
+       Dark Chocolate  #493025   — secondary surfaces
+       Roasted Hazelnut#674632   — project panels, cards
+       Mocha           #805B43   — interactive accents (bg)
+       Hazelnut        #9B765B   — primary accent / links
+       Caramel         #B58D6B   — hover states, highlights
+       Latte           #D0B99D   — secondary text, lines
+       Warm Beige      #E4D5C1   — primary text on dark
+       Soft Cream      #F3EBDD   — headings, light sections
+    ===================================================== */
+    :root {
+      /* — Full palette — */
+      --dark-roast:       #1C1411;
+      --espresso:         #302019;
+      --dark-choc:        #493025;
+      --roasted:          #674632;
+      --mocha:            #805B43;
+      --hazelnut:         #9B765B;
+      --caramel:          #B58D6B;
+      --latte:            #D0B99D;
+      --warm-beige:       #E4D5C1;
+      --soft-cream:       #F3EBDD;
+
+      /* — Semantic aliases — */
+      --bg-deep:          var(--dark-roast);
+      --bg-primary:       var(--espresso);
+      --bg-secondary:     var(--dark-choc);
+      --bg-card:          var(--roasted);
+      --accent-muted:     var(--mocha);
+      --accent:           var(--hazelnut);
+      --accent-bright:    var(--caramel);
+      --text-tertiary:    var(--latte);
+      --text-secondary:   var(--warm-beige);
+      --text-primary:     var(--soft-cream);
+      --border-dark:      rgba(103,70,50,0.35);
+      --border:           rgba(181,141,107,0.22);
+      --border-light:     rgba(208,185,157,0.18);
+      --shadow-deep:      0 32px 80px rgba(28,20,17,0.7);
+      --shadow-card:      0 8px 40px rgba(28,20,17,0.5);
+
+      /* — Typography — */
+      --font-heading:     'Space Grotesk', sans-serif;
+      --font-body:        'Inter', sans-serif;
+      --font-editorial:   'Cormorant Garamond', serif;
+    }
+
+    /* =====================================================
+       RESET & BASE
+    ===================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--dark-roast);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+      cursor: none;
+    }
+    a  { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: none; }
+    @media (hover: none) {
+      body   { cursor: auto; }
+      button { cursor: pointer; }
+    }
+
+    /* =====================================================
+       GRAIN TEXTURE OVERLAY
+    ===================================================== */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px;
+    }
+
+    /* =====================================================
+       CUSTOM CURSOR
+    ===================================================== */
+    #cursor-dot, #cursor-ring {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+    #cursor-dot {
+      width: 5px; height: 5px;
+      background: var(--caramel);
+    }
+    #cursor-ring {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(181,141,107,0.4);
+      transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+    }
+    #cursor-ring.hovering {
+      width: 56px; height: 56px;
+      border-color: var(--caramel);
+    }
+    @media (hover: none) {
+      #cursor-dot, #cursor-ring { display: none; }
+    }
+
+    /* =====================================================
+       PAGE LOADER
+    ===================================================== */
+    #loader {
+      position: fixed; inset: 0; z-index: 9998;
+      background: var(--dark-roast);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1.5rem;
+      transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+                  visibility 0.9s cubic-bezier(0.16,1,0.3,1);
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+
+    .loader-inner { text-align: center; }
+    .loader-word {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 7vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--soft-cream);
+      overflow: hidden;
+      display: inline-block;
+    }
+    .loader-word span {
+      display: inline-block;
+      transform: translateY(110%);
+      animation: loader-rise 0.75s cubic-bezier(0.16,1,0.3,1) forwards;
+    }
+    .loader-dot-span { color: var(--caramel) !important; }
+    @keyframes loader-rise { to { transform: translateY(0); } }
+
+    .loader-sub {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+      margin-top: 0.75rem;
+      opacity: 0;
+      animation: loader-fade 0.5s ease 1s forwards;
+    }
+    @keyframes loader-fade { to { opacity: 1; } }
+
+    .loader-bar-wrap {
+      width: 160px; height: 1px;
+      background: var(--border-dark);
+      overflow: hidden;
+      margin-top: 1.5rem;
+    }
+    .loader-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--mocha), var(--caramel));
+      animation: loader-bar 1.1s cubic-bezier(0.4,0,0.2,1) 0.3s forwards;
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    @keyframes loader-bar { to { transform: scaleX(1); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loader-word span, .loader-sub, .loader-bar-fill { animation: none; opacity: 1; transform: none; }
+      #loader { transition: none; }
+    }
+
+    /* =====================================================
+       SCROLL REVEAL
+    ===================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.85s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* =====================================================
+       LIQUID GLASS NAVIGATION — DALVIN.
+       Apple-inspired warm hazelnut glass dock
+    ===================================================== */
+
+    /* ============================================================
+       LIQUID GLASS NAVIGATION — REDESIGNED
+       Architecture: full-width rail with centred glass dock.
+       The dock holds the DALVIN. wordmark on the left, five nav
+       links spread across the right, and an availability capsule
+       tucked inside the right edge — all as one unified glass bar.
+    ============================================================ */
+
+    /* ---- Full-width positioning rail ---- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      /* Vertical padding collapses after scroll */
+      padding: 1.6rem 2rem;
+      display: flex; align-items: center; justify-content: center;
+      background: transparent;
+      pointer-events: none;          /* rail itself is click-through */
+      transition: padding 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+    nav.scrolled { padding-top: 1rem; padding-bottom: 1rem; }
+
+    /* ============================================================
+       THE GRAND GLASS DOCK
+       A single unified capsule: wordmark | divider | links | badge
+       Width: clamp(680px, 70vw, 920px) so it scales gracefully.
+       Height is set by the internal padding — targets ~82px.
+    ============================================================ */
+    .nav-glass-dock {
+      pointer-events: all;           /* dock is interactive */
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      width: clamp(680px, 72vw, 920px);
+      border-radius: 100px;
+      padding: 0.6rem 0.75rem 0.6rem 1.4rem;
+
+      /* ── Layer 1: espresso-tinted frosted base ── */
+      background:
+        /* Warm top-left corner catch-light */
+        linear-gradient(145deg,
+          rgba(243,235,221,0.11) 0%,
+          rgba(181,141,107,0.04) 30%,
+          transparent            60%),
+        /* Bottom-right deep shadow pool */
+        linear-gradient(325deg,
+          rgba(28,20,17,0.22) 0%,
+          transparent          50%),
+        /* Core espresso tint */
+        rgba(40,26,19,0.42);
+
+      /* ── Borders: outer caramel rim + inner highlight ── */
+      border: 1px solid rgba(181,141,107,0.26);
+      outline: 1px solid rgba(28,20,17,0.3);  /* outer shadow ring */
+      outline-offset: 1px;
+
+      /* ── Multi-layer box shadow for real depth ── */
+      box-shadow:
+        /* Far ambient drop shadow */
+        0 24px 72px rgba(28,20,17,0.62),
+        0  8px 28px rgba(28,20,17,0.42),
+        0  2px  6px rgba(28,20,17,0.30),
+        /* Warm caramel glow halo */
+        0  0  60px rgba(103,70,50,0.14),
+        /* Inner top-edge highlight — the glass surface */
+        inset 0  2px  0 rgba(243,235,221,0.18),
+        inset 0  1px  0 rgba(208,185,157,0.12),
+        /* Inner bottom shadow — glass thickness */
+        inset 0 -2px  0 rgba(28,20,17,0.30),
+        inset 0 -1px  0 rgba(28,20,17,0.20);
+
+      /* ── Heavy blur for real refraction ── */
+      backdrop-filter: blur(36px) saturate(1.8) brightness(1.06) contrast(1.02);
+      -webkit-backdrop-filter: blur(36px) saturate(1.8) brightness(1.06) contrast(1.02);
+
+      transition:
+        box-shadow        0.5s cubic-bezier(0.16,1,0.3,1),
+        border-color      0.5s ease,
+        background        0.5s ease,
+        padding           0.5s cubic-bezier(0.16,1,0.3,1),
+        backdrop-filter   0.5s ease,
+        outline-color     0.5s ease;
+    }
+
+    @supports not (backdrop-filter: blur(1px)) {
+      .nav-glass-dock { background: rgba(40,26,19,0.94); }
+    }
+
+    /* Scrolled: glass thickens noticeably */
+    nav.scrolled .nav-glass-dock {
+      background:
+        linear-gradient(145deg,
+          rgba(243,235,221,0.14) 0%,
+          rgba(181,141,107,0.06) 30%,
+          transparent            60%),
+        linear-gradient(325deg,
+          rgba(28,20,17,0.28) 0%,
+          transparent          50%),
+        rgba(40,26,19,0.62);
+      border-color: rgba(181,141,107,0.34);
+      box-shadow:
+        0 28px 88px rgba(28,20,17,0.72),
+        0 10px 36px rgba(28,20,17,0.52),
+        0  3px  8px rgba(28,20,17,0.36),
+        0  0  70px rgba(103,70,50,0.18),
+        inset 0  2px  0 rgba(243,235,221,0.22),
+        inset 0  1px  0 rgba(208,185,157,0.16),
+        inset 0 -2px  0 rgba(28,20,17,0.36),
+        inset 0 -1px  0 rgba(28,20,17,0.26);
+      backdrop-filter: blur(48px) saturate(2.0) brightness(1.07) contrast(1.03);
+      -webkit-backdrop-filter: blur(48px) saturate(2.0) brightness(1.07) contrast(1.03);
+    }
+
+    /* ── Pseudo-element A: Glossy upper edge sheen ──
+       A concentrated highlight along the top of the capsule
+       that makes it read as a thick piece of backlit glass.    */
+    .nav-glass-dock::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 6%; right: 6%;
+      height: 2px;
+      background: linear-gradient(90deg,
+        transparent          0%,
+        rgba(243,235,221,0.14) 15%,
+        rgba(243,235,221,0.46) 32%,
+        rgba(208,185,157,0.60) 50%,
+        rgba(243,235,221,0.46) 68%,
+        rgba(243,235,221,0.14) 85%,
+        transparent          100%);
+      border-radius: 100px;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    nav.scrolled .nav-glass-dock::before { opacity: 1.4; }   /* brightens on scroll */
+
+    /* ── Pseudo-element B: Lower edge depth shadow ── */
+    .nav-glass-dock::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent          0%,
+        rgba(28,20,17,0.50)  35%,
+        rgba(28,20,17,0.60)  50%,
+        rgba(28,20,17,0.50)  65%,
+        transparent          100%);
+      border-radius: 100px;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       DALVIN. WORDMARK — inside the dock, left anchor
+    ============================================================ */
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      color: var(--soft-cream);
+      white-space: nowrap;
+      flex-shrink: 0;
+      /* Subtle text glow so it reads as a branded element */
+      text-shadow:
+        0 0 24px rgba(181,141,107,0.35),
+        0 1px 10px rgba(28,20,17,0.5);
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+      position: relative; z-index: 2;
+    }
+    .nav-logo:hover {
+      color: var(--caramel);
+      text-shadow:
+        0 0 32px rgba(181,141,107,0.55),
+        0 1px 10px rgba(28,20,17,0.5);
+    }
+    .nav-logo-dot { color: var(--caramel); }
+
+    /* ── Thin vertical divider between wordmark and links ── */
+    .nav-divider {
+      flex-shrink: 0;
+      width: 1px;
+      height: 28px;
+      margin: 0 1.4rem 0 1.6rem;
+      background: linear-gradient(to bottom,
+        transparent,
+        rgba(181,141,107,0.30) 30%,
+        rgba(208,185,157,0.22) 70%,
+        transparent);
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       NAV LINKS — the five section anchors
+    ============================================================ */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      list-style: none;
+      flex: 1;
+    }
+    .nav-links li { position: relative; flex: 1; }
+
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(208,185,157,0.80);
+      /* Generous padding creates the large comfortable hit target */
+      padding: 1.0rem 0.6rem;
+      border-radius: 100px;
+      position: relative;
+      white-space: nowrap;
+      transition: color 0.3s cubic-bezier(0.16,1,0.3,1);
+      isolation: isolate;
+      user-select: none;
+    }
+
+    /* ── Per-link hover glass pill ──
+       Grows from 85% scale so it feels like liquid expanding.    */
+    .nav-links a::before {
+      content: '';
+      position: absolute; inset: 0.1rem;
+      border-radius: 100px;
+      background:
+        linear-gradient(160deg,
+          rgba(243,235,221,0.13) 0%,
+          rgba(181,141,107,0.08) 50%,
+          rgba(103,70,50,0.04)  100%);
+      border: 1px solid rgba(181,141,107,0.24);
+      box-shadow:
+        inset 0  1px 0 rgba(243,235,221,0.20),
+        inset 0 -1px 0 rgba(28,20,17,0.18),
+        0 4px 16px rgba(28,20,17,0.28),
+        0 1px  4px rgba(28,20,17,0.18);
+      opacity: 0;
+      transform: scale(0.85);
+      transition:
+        opacity   0.30s cubic-bezier(0.34,1.56,0.64,1),
+        transform 0.30s cubic-bezier(0.34,1.56,0.64,1);
+      pointer-events: none;
+    }
+
+    .nav-links a:hover { color: var(--soft-cream); }
+    .nav-links a:hover::before { opacity: 1; transform: scale(1); }
+
+    /* ── Active state: brighter pill + caramel bottom dot ── */
+    .nav-links a.active {
+      color: var(--warm-beige);
+    }
+    .nav-links a.active::before {
+      opacity: 1;
+      transform: scale(1);
+      background:
+        linear-gradient(160deg,
+          rgba(243,235,221,0.17) 0%,
+          rgba(181,141,107,0.11) 50%,
+          rgba(103,70,50,0.06)  100%);
+      border-color: rgba(181,141,107,0.38);
+      box-shadow:
+        inset 0  1px 0 rgba(243,235,221,0.26),
+        inset 0 -1px 0 rgba(28,20,17,0.22),
+        0 6px 20px rgba(28,20,17,0.36),
+        0 2px  6px rgba(28,20,17,0.22),
+        0 0  18px rgba(181,141,107,0.10);
+    }
+
+    /* Caramel indicator dot */
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0.42rem;
+      left: 50%; transform: translateX(-50%);
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--caramel);
+      box-shadow: 0 0 8px rgba(181,141,107,0.7);
+      opacity: 0.9;
+    }
+
+    /* ============================================================
+       AVAILABILITY CAPSULE — inside dock, right edge
+    ============================================================ */
+    .availability-pill {
+      flex-shrink: 0;
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.52rem 1.1rem;
+      margin-left: 0.6rem;
+      border-radius: 100px;
+      font-size: 0.60rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(208,185,157,0.80);
+      white-space: nowrap;
+      background:
+        linear-gradient(135deg,
+          rgba(243,235,221,0.08) 0%,
+          transparent            60%),
+        rgba(48,32,25,0.40);
+      border: 1px solid rgba(181,141,107,0.20);
+      box-shadow:
+        0 4px 16px rgba(28,20,17,0.35),
+        inset 0 1px 0 rgba(243,235,221,0.12);
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      transition: border-color 0.3s ease, color 0.3s ease,
+                  background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .availability-pill:hover {
+      border-color: rgba(181,141,107,0.38);
+      color: var(--warm-beige);
+      background:
+        linear-gradient(135deg,
+          rgba(243,235,221,0.12) 0%,
+          transparent            60%),
+        rgba(48,32,25,0.55);
+      box-shadow:
+        0 6px 24px rgba(28,20,17,0.45),
+        0 0  20px rgba(103,70,50,0.10),
+        inset 0 1px 0 rgba(243,235,221,0.16);
+    }
+    .availability-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--caramel);
+      box-shadow: 0 0 8px rgba(181,141,107,0.6);
+      animation: pulse-caramel 2.4s ease infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse-caramel {
+      0%, 100% { opacity: 1;    transform: scale(1);    box-shadow: 0 0 8px rgba(181,141,107,0.6); }
+      50%       { opacity: 0.45; transform: scale(0.68); box-shadow: 0 0 4px rgba(181,141,107,0.3); }
+    }
+
+    /* ============================================================
+       MOBILE HAMBURGER BUTTON
+    ============================================================ */
+    .nav-mobile-toggle {
+      display: none;
+      pointer-events: all;
+      flex-direction: column; gap: 6px;
+      background:
+        linear-gradient(145deg,
+          rgba(73,48,37,0.55) 0%,
+          rgba(28,20,17,0.68) 100%);
+      border: 1px solid rgba(181,141,107,0.26);
+      border-radius: 14px;
+      padding: 0.75rem 0.8rem;
+      backdrop-filter: blur(24px) saturate(1.6);
+      -webkit-backdrop-filter: blur(24px) saturate(1.6);
+      box-shadow:
+        0 8px 28px rgba(28,20,17,0.5),
+        0 2px  8px rgba(28,20,17,0.35),
+        inset 0 1px 0 rgba(243,235,221,0.14);
+      transition: border-color 0.3s ease, background 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+    .nav-mobile-toggle:hover {
+      border-color: rgba(181,141,107,0.42);
+      background:
+        linear-gradient(145deg,
+          rgba(73,48,37,0.70) 0%,
+          rgba(28,20,17,0.82) 100%);
+      box-shadow:
+        0 10px 36px rgba(28,20,17,0.6),
+        0 3px 10px rgba(28,20,17,0.4),
+        inset 0 1px 0 rgba(243,235,221,0.18),
+        0 0 20px rgba(103,70,50,0.12);
+    }
+    .nav-mobile-toggle span {
+      display: block; width: 22px; height: 1.5px;
+      background: var(--warm-beige);
+      border-radius: 2px;
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1),
+                  opacity   0.25s ease,
+                  background 0.3s ease;
+    }
+    .nav-mobile-toggle:hover span { background: var(--soft-cream); }
+
+    /* ---- Mobile wordmark: hidden on desktop, shown on ≤768px ---- */
+    .nav-logo-mobile { display: none; }
+
+    /* ============================================================
+       RESPONSIVE — TABLET (≤1100px): compact dock still visible
+    ============================================================ */
+    @media (max-width: 1100px) {
+      .nav-glass-dock {
+        width: clamp(560px, 86vw, 760px);
+        padding: 0.5rem 0.6rem 0.5rem 1.1rem;
+      }
+      .nav-links a {
+        font-size: 0.68rem;
+        padding: 0.9rem 0.5rem;
+        letter-spacing: 0.11em;
+      }
+      .availability-pill { display: none; }
+    }
+
+    /* ============================================================
+       RESPONSIVE — MOBILE (≤768px): toggle + full-screen overlay
+    ============================================================ */
+    @media (max-width: 768px) {
+      nav {
+        padding: 1.1rem 1.4rem;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* On mobile the dock is hidden; show wordmark + hamburger */
+      .nav-glass-dock { display: none; }
+      .nav-mobile-toggle { display: flex; }
+
+      /* Standalone wordmark for mobile — outside the dock */
+      .nav-logo-mobile {
+        display: flex;
+        pointer-events: all;
+        font-family: var(--font-heading);
+        font-size: 1.0rem;
+        font-weight: 700;
+        letter-spacing: 0.10em;
+        color: var(--soft-cream);
+        text-shadow: 0 1px 10px rgba(28,20,17,0.6);
+      }
+      .nav-logo-mobile .nav-logo-dot { color: var(--caramel); }
+    }
+
+    /* Full-screen glass overlay — mobile nav open */
+    .nav-mobile-overlay {
+      display: none;
+      position: fixed; inset: 0; z-index: 999;
+      flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.5rem;
+      /* Rich dark espresso glass */
+      background:
+        linear-gradient(160deg,
+          rgba(73,48,37,0.78) 0%,
+          rgba(28,20,17,0.95) 100%);
+      backdrop-filter: blur(48px) saturate(1.9);
+      -webkit-backdrop-filter: blur(48px) saturate(1.9);
+      list-style: none;
+      padding: 0;
+    }
+    .nav-mobile-overlay.open {
+      display: flex;
+      animation: menu-open-in 0.4s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    @keyframes menu-open-in {
+      from { opacity: 0; transform: scale(0.96) translateY(-8px); }
+      to   { opacity: 1; transform: scale(1)    translateY(0);    }
+    }
+
+    /* Close button inside the overlay */
+    .nav-overlay-close {
+      position: absolute; top: 1.4rem; right: 1.4rem;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(73,48,37,0.45);
+      border: 1px solid rgba(181,141,107,0.24);
+      border-radius: 50%;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 16px rgba(28,20,17,0.4);
+      cursor: pointer;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .nav-overlay-close:hover {
+      background: rgba(103,70,50,0.6);
+      border-color: rgba(181,141,107,0.42);
+    }
+    .nav-overlay-close svg {
+      width: 16px; height: 16px;
+      stroke: var(--warm-beige); stroke-width: 1.5;
+    }
+
+    /* Overlay menu items */
+    .nav-mobile-overlay li { width: 100%; max-width: 320px; }
+    .nav-mobile-overlay a {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(208,185,157,0.85);
+      padding: 1.0rem 2rem;
+      border-radius: 100px;
+      position: relative;
+      transition: color 0.25s ease, background 0.25s ease;
+    }
+    .nav-mobile-overlay a:hover, .nav-mobile-overlay a.active {
+      color: var(--soft-cream);
+      background: rgba(103,70,50,0.22);
+    }
+    .nav-mobile-overlay a.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0.5rem; left: 50%; transform: translateX(-50%);
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--caramel);
+      box-shadow: 0 0 8px rgba(181,141,107,0.7);
+    }
+
+    /* Hamburger cross animation when menu is open */
+    nav.menu-open .nav-mobile-toggle span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    nav.menu-open .nav-mobile-toggle span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    nav.menu-open .nav-mobile-toggle span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* ---- Reduced motion ---- */
+    @media (prefers-reduced-motion: reduce) {
+      .nav-glass-dock,
+      .nav-links a,
+      .nav-links a::before,
+      .nav-mobile-toggle,
+      .availability-pill     { transition: none !important; }
+      .availability-dot      { animation: none !important; }
+      @keyframes menu-open-in { from { opacity: 1; transform: none; } }
+    }
+
+    /* =====================================================
+       LAYOUT UTILITIES
+    ===================================================== */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+    @media (max-width: 768px) { .container { padding: 0 1.5rem; } }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+      margin-bottom: 1.5rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block; width: 32px; height: 1px;
+      background: linear-gradient(90deg, var(--mocha), var(--hazelnut));
+    }
+
+    /* =====================================================
+       HERO SECTION
+    ===================================================== */
+    /* =====================================================
+       ILLUMINATED HERO — DALVIN. SIGNATURE COMPONENT
+       SVG filter glow + hazelnut spectrum + cinematic photo
+    ===================================================== */
+
+    /* ---- Keyframe animations (from original IlluminatedHero) ---- */
+    @keyframes onloadopacity {
+      0%   { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes onloadbgt {
+      0%   { opacity: 0; transform: translateY(-24px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0)    scale(1);    }
+    }
+    @keyframes onloadbgb {
+      0%   { opacity: 0; transform: translateY(24px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0)   scale(1);    }
+    }
+    @keyframes glow-pulse {
+      0%, 100% { opacity: 0.55; }
+      50%       { opacity: 0.85; }
+    }
+    @keyframes hero-zoom-in {
+      from { transform: scale(1.08); }
+      to   { transform: scale(1.0);  }
+    }
+    @keyframes scroll-pulse {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0.3; }
+    }
+
+    /* ---- Section shell ---- */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background-color: var(--dark-roast);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ============================================================
+       LAYER 0 — Personal photograph
+    ============================================================ */
+    .hero-photo-wrap {
+      position: absolute; inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .hero-photo {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      /* 50% x — centred; face in portrait card handles the subject
+         20% y — upper body / environment as atmospheric backdrop  */
+      object-position: 50% 20%;
+      display: block;
+      /* Cinematic grading tuned to the photo's existing warm street
+         lights — sepia shifts cool-blue sky toward hazelnut,
+         brightness deepens shadows, saturate prevents orange cast */
+      filter: sepia(0.18) brightness(0.68) contrast(1.18) saturate(0.80);
+      transform-origin: 50% 20%;
+      transform: scale(1.08);
+      will-change: transform;
+    }
+    .hero-photo.loaded {
+      animation: hero-zoom-in 1.8s cubic-bezier(0.16,1,0.3,1) forwards;
+    }
+
+    /* ============================================================
+       LAYERS 1–4 — Cinematic overlay stack
+    ============================================================ */
+    /* Layer 1: directional dark-roast vignette — heavy left & bottom,
+       transparent right so the subject stays naturally lit          */
+    .hero-overlay-base {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(to top,
+          rgba(28,20,17,0.97) 0%,
+          rgba(28,20,17,0.78) 25%,
+          rgba(28,20,17,0.30) 52%,
+          rgba(28,20,17,0.06) 70%,
+          transparent 100%),
+        linear-gradient(to right,
+          rgba(28,20,17,0.88) 0%,
+          rgba(28,20,17,0.55) 30%,
+          rgba(28,20,17,0.18) 52%,
+          transparent 68%);
+      animation: onloadopacity 1.2s ease 0.1s both;
+    }
+    /* Layer 2: hazelnut tonal grade */
+    .hero-overlay-grade {
+      position: absolute; inset: 0; z-index: 2;
+      background:
+        radial-gradient(ellipse 80% 60% at 65% 45%,
+          rgba(103,70,50,0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 10% 100%,
+          rgba(48,32,25,0.55) 0%, transparent 65%);
+      mix-blend-mode: multiply;
+    }
+    /* Layer 3: edge vignette */
+    .hero-overlay-vignette {
+      position: absolute; inset: 0; z-index: 3;
+      background: radial-gradient(ellipse 100% 100% at 50% 50%,
+        transparent 40%, rgba(28,20,17,0.5) 100%);
+      pointer-events: none;
+    }
+    /* Layer 4: film grain */
+    .hero-overlay-grain {
+      position: absolute; inset: 0; z-index: 4;
+      pointer-events: none; opacity: 0.052;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    /* ============================================================
+       LAYER 5 — IlluminatedHero glow system
+       SVG filter: feMerge of three feGaussianBlur passes (σ 8/20/40)
+       plus feColorMatrix to shift pure-white glow → warm caramel
+    ============================================================ */
+    /* Hidden SVG filter definition — lives in the DOM, z-index -1 */
+    .hero-svg-filters {
+      position: absolute; width: 0; height: 0;
+      overflow: hidden; pointer-events: none;
+    }
+
+    /* Ambient glow behind the wordmark */
+    .hero-glow-bg {
+      position: absolute; z-index: 5;
+      pointer-events: none;
+      /* Positioned to sit behind the wordmark block (left column, lower third) */
+      left: -6%; bottom: 14%;
+      width: 60%; height: 55%;
+      /* Warm caramel radial bloom */
+      background:
+        radial-gradient(ellipse 70% 60% at 42% 60%,
+          rgba(181,141,107,0.28) 0%,
+          rgba(128,91,67,0.14)  40%,
+          rgba(103,70,50,0.06)  65%,
+          transparent           100%),
+        radial-gradient(ellipse 40% 50% at 20% 80%,
+          rgba(208,185,157,0.12) 0%,
+          transparent           60%);
+      animation: glow-pulse 4s ease-in-out infinite;
+      filter: blur(1px);
+    }
+
+    /* Top shadow background (onloadbgt animation) */
+    .hero-shadow-top {
+      position: absolute; z-index: 5;
+      pointer-events: none;
+      top: 0; left: 0; right: 0;
+      height: 45%;
+      background: linear-gradient(to bottom,
+        rgba(28,20,17,0.72) 0%,
+        rgba(28,20,17,0.22) 60%,
+        transparent 100%);
+      animation: onloadbgt 1.4s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+    }
+    /* Bottom shadow background (onloadbgb animation) */
+    .hero-shadow-bottom {
+      position: absolute; z-index: 5;
+      pointer-events: none;
+      bottom: 0; left: 0; right: 0;
+      height: 55%;
+      background: linear-gradient(to top,
+        rgba(28,20,17,0.98) 0%,
+        rgba(28,20,17,0.68) 35%,
+        rgba(28,20,17,0.14) 65%,
+        transparent 100%);
+      animation: onloadbgb 1.4s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+    }
+
+    /* ============================================================
+       LAYER 6 — Hero content layout
+    ============================================================ */
+    .hero-layout {
+      position: relative; z-index: 6;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: flex-end;
+      gap: 0;
+      min-height: 100vh;
+      padding: 10rem 3rem 5rem;
+      max-width: 1360px;
+      margin: 0 auto;
+      width: 100%;
+      /* Entrance: fade + lift (onloadopacity timing) */
+      animation: onloadopacity 1.1s ease 0.5s both;
+    }
+
+    .hero-left  { display: flex; flex-direction: column; justify-content: flex-end; }
+    .hero-right {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding-bottom: 1rem;
+    }
+
+    /* ============================================================
+       PORTRAIT CARD — framed glass photo in the hero right column
+    ============================================================ */
+    .hero-portrait-card {
+      position: relative;
+      width: clamp(240px, 28vw, 380px);
+      aspect-ratio: 3 / 4;
+      flex-shrink: 0;
+      /* Entrance from bottom-right, matches onloadbgb timing */
+      animation: onloadbgb 1.4s cubic-bezier(0.16,1,0.3,1) 0.7s both;
+    }
+
+    /* Outer glass frame */
+    .hero-portrait-frame {
+      position: absolute; inset: 0;
+      border-radius: 4px 4px 0 0;
+      border: 1px solid rgba(181,141,107,0.28);
+      box-shadow:
+        0 32px 80px rgba(28,20,17,0.72),
+        0 8px  24px rgba(28,20,17,0.5),
+        inset 0 1px 0 rgba(243,235,221,0.16),
+        inset 0 -1px 0 rgba(28,20,17,0.3);
+      background:
+        linear-gradient(160deg,
+          rgba(73,48,37,0.3) 0%,
+          transparent 50%);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Top-edge specular sheen — the glass signature */
+    .hero-portrait-frame::before {
+      content: '';
+      position: absolute; top: 0; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(243,235,221,0.5) 35%,
+        rgba(243,235,221,0.7) 50%,
+        rgba(243,235,221,0.5) 65%,
+        transparent 100%);
+      border-radius: 100px;
+    }
+
+    /* The photo itself */
+    .hero-portrait-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 10%;
+      display: block;
+      border-radius: 4px 4px 0 0;
+      /* Match the full-bleed photo's cinematic grading */
+      filter: sepia(0.12) brightness(0.80) contrast(1.12) saturate(0.88);
+      position: relative; z-index: 1;
+      transition: filter 0.6s ease, transform 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+    .hero-portrait-card:hover .hero-portrait-img {
+      filter: sepia(0.08) brightness(0.90) contrast(1.08) saturate(0.94);
+      transform: scale(1.02);
+    }
+    .hero-portrait-card:hover .hero-portrait-frame {
+      border-color: rgba(181,141,107,0.45);
+      box-shadow:
+        0 40px 100px rgba(28,20,17,0.78),
+        0 10px 30px rgba(28,20,17,0.55),
+        0 0  40px rgba(181,141,107,0.12),
+        inset 0 1px 0 rgba(243,235,221,0.22),
+        inset 0 -1px 0 rgba(28,20,17,0.35);
+    }
+
+    /* Clip the zoom within the card */
+    .hero-portrait-overflow {
+      position: absolute; inset: 0;
+      overflow: hidden;
+      border-radius: 4px 4px 0 0;
+      z-index: 1;
+    }
+
+    /* Bottom nameplate — glass bar */
+    .hero-portrait-nameplate {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      z-index: 3;
+      padding: 0.85rem 1.1rem 0.9rem;
+      background:
+        linear-gradient(to top,
+          rgba(28,20,17,0.88) 0%,
+          rgba(48,32,25,0.60) 60%,
+          transparent 100%);
+      border-top: 1px solid rgba(181,141,107,0.18);
+      backdrop-filter: blur(12px) saturate(1.4);
+      -webkit-backdrop-filter: blur(12px) saturate(1.4);
+      display: flex; flex-direction: column; gap: 0.2rem;
+      border-radius: 0 0 0 0;
+    }
+    .hero-portrait-name {
+      font-family: var(--font-editorial);
+      font-size: 1.05rem; font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--soft-cream);
+    }
+    .hero-portrait-title {
+      font-size: 0.56rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--hazelnut);
+    }
+
+    /* Decorative corner accent — top-right */
+    .hero-portrait-corner {
+      position: absolute; top: -1px; right: -1px;
+      z-index: 4; pointer-events: none;
+      width: 32px; height: 32px;
+    }
+    .hero-portrait-corner::before,
+    .hero-portrait-corner::after {
+      content: '';
+      position: absolute;
+      background: var(--caramel);
+    }
+    .hero-portrait-corner::before {
+      top: 0; right: 0;
+      width: 1px; height: 32px;
+    }
+    .hero-portrait-corner::after {
+      top: 0; right: 0;
+      width: 32px; height: 1px;
+    }
+
+    /* Floating badge — availability */
+    .hero-portrait-badge {
+      position: absolute; top: 1rem; left: -0.75rem;
+      z-index: 5;
+      display: flex; align-items: center; gap: 0.4rem;
+      padding: 0.3rem 0.7rem;
+      background:
+        linear-gradient(135deg,
+          rgba(73,48,37,0.75) 0%,
+          rgba(28,20,17,0.85) 100%);
+      border: 1px solid rgba(181,141,107,0.28);
+      border-radius: 100px;
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      box-shadow:
+        0 4px 16px rgba(28,20,17,0.5),
+        inset 0 1px 0 rgba(243,235,221,0.10);
+      font-size: 0.55rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(208,185,157,0.85);
+      white-space: nowrap;
+      animation: onloadbgt 1.4s cubic-bezier(0.16,1,0.3,1) 1.1s both;
+    }
+    .hero-portrait-badge-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--caramel);
+      animation: pulse-caramel 2.2s ease infinite;
+      flex-shrink: 0;
+    }
+
+    /* ---- Eyebrow ---- */
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow-line {
+      width: 44px; height: 1px; flex-shrink: 0;
+      background: linear-gradient(90deg, var(--mocha), var(--caramel));
+    }
+    .hero-eyebrow-text {
+      font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.26em; text-transform: uppercase;
+      color: var(--hazelnut);
+    }
+
+    /* ---- DALVIN. wordmark — Cormorant Garamond + SVG glow ---- */
+    .hero-wordmark-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.1rem;
+      /* onloadbgt mirrors the component's top entrance */
+      animation: onloadbgt 1.2s cubic-bezier(0.16,1,0.3,1) 0.6s both;
+    }
+
+    /* SVG glow applied via filter: url(#hazelnut-glow) on the text el */
+    .hero-name {
+      font-family: var(--font-editorial);
+      font-style: normal;
+      font-weight: 600;
+      font-size: clamp(5.5rem, 12vw, 12rem);
+      line-height: 0.88;
+      letter-spacing: 0.04em;
+      color: var(--soft-cream);
+      display: block;
+      /* SVG-filter glow — defined in <svg> in the HTML */
+      filter: url(#hazelnut-glow);
+      /* Fallback text-shadow when SVG filter unavailable */
+      text-shadow:
+        0 0  40px rgba(181,141,107,0.55),
+        0 0  80px rgba(155,118,91,0.30),
+        0 2px 60px rgba(28,20,17,0.90);
+    }
+    .hero-name-dot { color: var(--caramel); }
+
+    /* ---- Tagline ---- */
+    .hero-tagline {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: clamp(1.3rem, 2.8vw, 2.6rem);
+      font-weight: 300;
+      color: var(--latte);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.9rem;
+      text-shadow: 0 1px 20px rgba(28,20,17,0.6);
+      animation: onloadbgb 1.2s cubic-bezier(0.16,1,0.3,1) 0.75s both;
+    }
+
+    /* ---- Designation row ---- */
+    .hero-designation {
+      display: flex; align-items: center; gap: 0.9rem;
+      flex-wrap: wrap; margin-bottom: 1.4rem;
+    }
+    .hero-designation-text {
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--warm-beige); opacity: 0.75;
+    }
+    .hero-designation-sep { width: 18px; height: 1px; background: rgba(181,141,107,0.4); }
+
+    /* ---- Intro paragraph ---- */
+    .hero-intro {
+      max-width: 440px;
+      font-size: 0.95rem; line-height: 1.82;
+      color: var(--latte);
+      margin-bottom: 0.9rem;
+      text-shadow: 0 1px 12px rgba(28,20,17,0.5);
+    }
+
+    /* ---- Location ---- */
+    .hero-location {
+      display: flex; align-items: center; gap: 0.45rem;
+      font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--hazelnut); margin-bottom: 2.5rem;
+    }
+    .hero-location svg { width: 10px; height: 10px; flex-shrink: 0; }
+
+    /* ---- CTA buttons ---- */
+    .hero-actions {
+      display: flex; align-items: center; gap: 1rem;
+      flex-wrap: wrap; margin-bottom: 2.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      padding: 0.9rem 1.9rem;
+      background: var(--soft-cream); color: var(--dark-roast);
+      font-family: var(--font-body); font-size: 0.68rem;
+      font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      border: none;
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: var(--warm-beige); transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(28,20,17,0.6);
+    }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      padding: 0.9rem 1.9rem;
+      background: rgba(28,20,17,0.3);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      color: var(--warm-beige);
+      font-family: var(--font-body); font-size: 0.68rem;
+      font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      border: 1px solid rgba(181,141,107,0.3);
+      transition: border-color 0.3s ease, color 0.3s ease,
+                  background 0.3s ease, transform 0.3s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--caramel); color: var(--caramel);
+      background: rgba(181,141,107,0.1); transform: translateY(-2px);
+    }
+
+    /* ---- Social links ---- */
+    .hero-social { display: flex; align-items: center; gap: 1.5rem; }
+    .hero-social-link {
+      display: flex; align-items: center; gap: 0.45rem;
+      font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(208,185,157,0.7);
+      transition: color 0.3s ease;
+      border-bottom: 1px solid transparent; padding-bottom: 1px;
+    }
+    .hero-social-link:hover { color: var(--caramel); border-color: rgba(181,141,107,0.5); }
+    .hero-social-link svg { width: 13px; height: 13px; }
+
+    /* ---- Scroll indicator ---- */
+    .hero-scroll-indicator {
+      position: absolute; bottom: 2.5rem; right: 3rem; z-index: 6;
+      display: flex; flex-direction: column; align-items: center; gap: 0.7rem;
+      writing-mode: vertical-rl;
+      font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(155,118,91,0.7);
+    }
+    .hero-scroll-line {
+      width: 1px; height: 52px;
+      background: linear-gradient(to bottom, var(--caramel), transparent);
+      animation: scroll-pulse 2.4s ease infinite;
+    }
+
+    /* ============================================================
+       REDUCED MOTION
+    ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-photo        { animation: none !important; transform: scale(1) !important; }
+      .hero-layout,
+      .hero-overlay-base,
+      .hero-shadow-top,
+      .hero-shadow-bottom,
+      .hero-wordmark-wrap,
+      .hero-portrait-card,
+      .hero-portrait-badge,
+      .hero-tagline       { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .hero-glow-bg       { animation: none; }
+      @keyframes scroll-pulse { 0%, 100% { opacity: 0.5; transform: none; } }
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .hero-layout { grid-template-columns: 1fr; padding: 9rem 3rem 5rem; }
+      .hero-right  { display: none; }
+      .hero-portrait-card { display: none; }
+      .hero-photo  { object-position: 60% 15%; transform-origin: 60% 15%; }
+      .hero-glow-bg { width: 85%; left: -4%; }
+      .hero-overlay-base {
+        background:
+          linear-gradient(to top,
+            rgba(28,20,17,0.98) 0%,
+            rgba(28,20,17,0.85) 30%,
+            rgba(28,20,17,0.50) 56%,
+            rgba(28,20,17,0.14) 76%,
+            transparent 100%);
+      }
+    }
+    @media (max-width: 768px) {
+      .hero-layout           { padding: 8rem 1.5rem 4.5rem; }
+      .hero-scroll-indicator { display: none; }
+      .hero-name             { font-size: clamp(4rem, 16vw, 7rem); }
+      .hero-photo            { object-position: 58% 10%; transform-origin: 58% 10%; }
+      .hero-glow-bg          { width: 100%; left: -5%; opacity: 0.75; }
+    }
+    @media (max-width: 480px) {
+      .hero-layout      { padding: 7rem 1.25rem 4rem; }
+      .hero-name        { font-size: clamp(3.5rem, 18vw, 6rem); }
+      .hero-actions     { gap: 0.75rem; }
+      .btn-primary,
+      .btn-secondary    { padding: 0.8rem 1.4rem; font-size: 0.63rem; }
+    }
+
+    /* =====================================================
+       ABOUT SECTION
+    ===================================================== */
+    #about {
+      padding: 9rem 0;
+      background:
+        linear-gradient(180deg,
+          var(--espresso) 0%,
+          #3a2820 50%,
+          var(--dark-choc) 100%);
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+      position: relative;
+    }
+    #about::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 90% 20%,
+        rgba(128,91,67,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 4rem; }
+    }
+
+    .about-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: var(--soft-cream);
+      margin-bottom: 2.5rem;
+    }
+    .about-heading em {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--latte);
+      display: block;
+      font-size: 0.75em;
+    }
+
+    .about-text {
+      font-size: 1rem;
+      line-height: 1.82;
+      color: var(--latte);
+      margin-bottom: 1.4rem;
+    }
+    .about-text strong { color: var(--warm-beige); font-weight: 500; }
+
+    /* Info panel */
+    .about-info-panel {
+      border: 1px solid var(--border-dark);
+      background:
+        linear-gradient(140deg,
+          rgba(73,48,37,0.55) 0%,
+          rgba(48,32,25,0.4) 100%);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-info-panel::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--mocha), transparent);
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 0.5rem 1.5rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(103,70,50,0.25);
+      align-items: start;
+    }
+    .info-row:last-child { border-bottom: none; }
+
+    .info-label {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+      padding-top: 2px;
+      white-space: nowrap;
+    }
+    .info-value {
+      font-size: 0.88rem;
+      color: var(--warm-beige);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .cgpa-highlight {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--caramel);
+    }
+
+    /* =====================================================
+       PROJECTS SECTION
+    ===================================================== */
+    #projects {
+      padding: 9rem 0;
+      background:
+        linear-gradient(180deg,
+          var(--dark-roast) 0%,
+          #231915 60%,
+          var(--espresso) 100%);
+      position: relative;
+    }
+    #projects::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 40% at 15% 30%,
+          rgba(103,70,50,0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 50% at 85% 70%,
+          rgba(103,70,50,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .projects-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5.5vw, 5rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--soft-cream);
+    }
+    .projects-sub {
+      max-width: 420px;
+      font-size: 0.95rem;
+      color: var(--latte);
+      line-height: 1.75;
+      margin-top: 1.5rem;
+      margin-bottom: 4.5rem;
+    }
+
+    /* Project items — full-width editorial rows */
+    .project-item {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 0;
+      border-top: 1px solid var(--border-dark);
+      padding: 4.5rem 0;
+      transition: background 0.5s ease;
+      position: relative;
+    }
+    .project-item::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(73,48,37,0);
+      transition: background 0.5s ease;
+      pointer-events: none;
+    }
+    .project-item:hover::before {
+      background: rgba(73,48,37,0.12);
+    }
+    .project-item:last-child { border-bottom: 1px solid var(--border-dark); }
+
+    @media (max-width: 900px) {
+      .project-item { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    .project-left { padding-right: 4rem; }
+    @media (max-width: 900px) { .project-left { padding-right: 0; } }
+
+    .project-number {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--mocha);
+      margin-bottom: 1.5rem;
+    }
+
+    .project-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.6rem, 3vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--warm-beige);
+      margin-bottom: 1rem;
+      transition: color 0.3s ease;
+    }
+    .project-item:hover .project-title { color: var(--caramel); }
+
+    .project-category {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.28rem 0.75rem;
+      border: 1px solid var(--border-dark);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+      background: rgba(103,70,50,0.12);
+    }
+
+    .project-status-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.28rem 0.75rem;
+      border: 1px solid rgba(181,141,107,0.3);
+      background: rgba(181,141,107,0.07);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-left: 0.5rem;
+    }
+    .status-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--caramel);
+      animation: pulse-caramel 2s ease infinite;
+    }
+
+    .project-desc {
+      font-size: 0.93rem;
+      line-height: 1.78;
+      color: var(--latte);
+      margin-top: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .project-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+      border-bottom: 1px solid rgba(155,118,91,0.3);
+      padding-bottom: 2px;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+    .project-link:hover { color: var(--caramel); border-color: var(--caramel); }
+
+    /* Project visual panels */
+    .project-visual {
+      position: relative;
+      aspect-ratio: 16/9;
+      border: 1px solid var(--border-dark);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ---- QueueLess visual ---- */
+    .project-visual-queueless {
+      background:
+        linear-gradient(135deg,
+          var(--dark-choc) 0%,
+          #3d2820 55%,
+          var(--espresso) 100%);
+    }
+    .project-visual-queueless::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(103,70,50,0.18) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(103,70,50,0.18) 40px);
+    }
+    .queue-visual {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 0.45rem;
+      padding: 1.5rem; width: 100%;
+    }
+    .queue-ticket {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.6rem 1rem;
+      border: 1px solid rgba(103,70,50,0.5);
+      background: rgba(28,20,17,0.6);
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s ease;
+    }
+    .queue-ticket:hover { transform: translateX(8px); }
+    .ticket-num {
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--hazelnut);
+      min-width: 2rem;
+    }
+    .ticket-bar {
+      height: 3px;
+      background: rgba(103,70,50,0.4);
+      border-radius: 2px; flex: 1;
+      overflow: hidden;
+    }
+    .ticket-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--mocha), var(--caramel));
+      border-radius: 2px;
+    }
+    .ticket-status {
+      font-size: 0.52rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+    }
+    .ticket-active .ticket-num { color: var(--caramel); }
+    .ticket-active { border-color: rgba(181,141,107,0.3); }
+
+    /* ---- High Beam visual ---- */
+    .project-visual-highbeam {
+      background:
+        radial-gradient(ellipse 60% 60% at 35% 55%,
+          rgba(181,141,107,0.09) 0%, transparent 70%),
+        linear-gradient(135deg, var(--dark-roast) 0%, var(--dark-choc) 100%);
+    }
+    .highbeam-visual {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    }
+    .beam-diagram {
+      display: flex; align-items: center; gap: 2rem;
+    }
+    .beam-source {
+      width: 46px; height: 46px; border-radius: 50%;
+      border: 1px solid rgba(181,141,107,0.3);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .beam-core {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: radial-gradient(circle,
+        rgba(208,185,157,0.7),
+        rgba(181,141,107,0.15));
+    }
+    .beam-rays {
+      display: flex; gap: 0.3rem; align-items: center;
+    }
+    .beam-ray {
+      height: 1px;
+      background: linear-gradient(to right, rgba(181,141,107,0.6), transparent);
+      border-radius: 1px;
+    }
+    .beam-label {
+      font-family: var(--font-heading);
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+    }
+    .beam-toggle { display: flex; gap: 0.75rem; }
+    .toggle-btn {
+      padding: 0.28rem 0.75rem;
+      border: 1px solid var(--border-dark);
+      font-size: 0.52rem; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+      background: transparent;
+    }
+    .toggle-btn.active-beam {
+      border-color: rgba(181,141,107,0.4);
+      color: var(--caramel);
+      background: rgba(181,141,107,0.07);
+    }
+
+    /* ---- Posture visual ---- */
+    .project-visual-posture {
+      background:
+        linear-gradient(140deg,
+          var(--dark-roast) 0%,
+          var(--espresso) 55%,
+          var(--dark-choc) 100%);
+    }
+    .posture-visual {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    }
+    .chair-diagram {
+      width: 80px; height: 100px; position: relative;
+    }
+    .chair-back {
+      position: absolute; top: 0; left: 20px;
+      width: 40px; height: 60px;
+      border: 1px solid rgba(103,70,50,0.6);
+      border-radius: 4px 4px 0 0;
+      background: rgba(73,48,37,0.3);
+    }
+    .chair-seat {
+      position: absolute; top: 55px; left: 10px;
+      width: 60px; height: 14px;
+      background: rgba(128,91,67,0.2);
+      border: 1px solid rgba(103,70,50,0.5);
+      border-radius: 2px;
+    }
+    .chair-leg-l, .chair-leg-r {
+      position: absolute;
+      bottom: 0; width: 1px; height: 30px;
+      background: rgba(103,70,50,0.5);
+    }
+    .chair-leg-l { left: 24px; }
+    .chair-leg-r { right: 24px; }
+    .sensor-dot {
+      position: absolute;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--caramel);
+      animation: pulse-caramel 1.8s ease infinite;
+    }
+    .sensor-dot-1 { top: 10px; right: 8px; }
+    .sensor-dot-2 { top: 30px; left: -3px; }
+    .posture-label {
+      font-family: var(--font-heading);
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+    }
+    .posture-bars {
+      display: flex; gap: 0.4rem; align-items: flex-end; height: 32px;
+    }
+    .posture-bar {
+      width: 7px; border-radius: 2px;
+      background: rgba(103,70,50,0.4);
+    }
+    .posture-bar.good {
+      background: linear-gradient(to top, var(--mocha), var(--caramel));
+    }
+
+    /* Image placeholder overlay */
+    .img-placeholder {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 0.5rem;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: rgba(28,20,17,0.82);
+      backdrop-filter: blur(6px);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--caramel);
+    }
+    .project-visual:hover .img-placeholder { opacity: 1; }
+
+    /* =====================================================
+       SKILLS SECTION
+    ===================================================== */
+    #skills {
+      padding: 9rem 0;
+      background:
+        linear-gradient(180deg,
+          var(--dark-choc) 0%,
+          var(--roasted) 50%,
+          #5c3e2b 100%);
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+      position: relative;
+    }
+    #skills::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 0%,
+        rgba(28,20,17,0.5) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .skills-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5.5vw, 5rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--soft-cream);
+      margin-bottom: 4rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid rgba(103,70,50,0.45);
+    }
+    @media (max-width: 600px) { .skills-grid { grid-template-columns: 1fr; } }
+
+    .skills-block {
+      padding: 3rem;
+      border-right: 1px solid rgba(103,70,50,0.35);
+      border-bottom: 1px solid rgba(103,70,50,0.35);
+      background:
+        linear-gradient(140deg,
+          rgba(28,20,17,0.5) 0%,
+          rgba(48,32,25,0.3) 100%);
+      transition: background 0.4s ease;
+    }
+    .skills-block:hover {
+      background:
+        linear-gradient(140deg,
+          rgba(73,48,37,0.4) 0%,
+          rgba(48,32,25,0.3) 100%);
+    }
+    .skills-block:nth-child(even) { border-right: none; }
+    .skills-block:nth-last-child(-n+2) { border-bottom: none; }
+    @media (max-width: 600px) {
+      .skills-block { border-right: none; }
+      .skills-block:nth-last-child(-n+2) { border-bottom: 1px solid rgba(103,70,50,0.35); }
+      .skills-block:last-child { border-bottom: none; }
+    }
+
+    .skills-block-label {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+      margin-bottom: 2rem;
+    }
+
+    .skill-item {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(103,70,50,0.25);
+      transition: padding-left 0.3s ease;
+    }
+    .skill-item:last-child { border-bottom: none; }
+    .skill-item:hover { padding-left: 6px; }
+
+    .skill-name {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--warm-beige);
+      transition: color 0.3s ease;
+    }
+    .skill-item:hover .skill-name { color: var(--caramel); }
+
+    .skill-level {
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mocha);
+    }
+
+    /* =====================================================
+       EDUCATION SECTION
+    ===================================================== */
+    #education {
+      padding: 9rem 0;
+      background:
+        linear-gradient(165deg,
+          var(--espresso) 0%,
+          #2b1d14 50%,
+          var(--dark-roast) 100%);
+      position: relative;
+    }
+    #education::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-dark) 20%,
+        var(--border-dark) 80%, transparent);
+    }
+
+    .education-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5.5vw, 5rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--soft-cream);
+      margin-bottom: 4rem;
+    }
+
+    .education-card {
+      border: 1px solid var(--border-dark);
+      padding: 4rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: start;
+      background:
+        linear-gradient(140deg,
+          rgba(73,48,37,0.4) 0%,
+          rgba(48,32,25,0.3) 60%,
+          rgba(28,20,17,0.4) 100%);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.35s ease;
+    }
+    .education-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--mocha), var(--caramel), var(--mocha));
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .education-card:hover { border-color: rgba(181,141,107,0.4); }
+    .education-card:hover::before { opacity: 1; }
+
+    @media (max-width: 768px) {
+      .education-card { grid-template-columns: 1fr; padding: 2.5rem; gap: 2rem; }
+    }
+
+    .edu-degree {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--warm-beige);
+      margin-bottom: 0.75rem;
+    }
+    .edu-institution {
+      font-size: 0.98rem;
+      color: var(--latte);
+      margin-bottom: 0.4rem;
+    }
+    .edu-university {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+      margin-bottom: 1.75rem;
+    }
+    .edu-period {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mocha);
+    }
+    .edu-period-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--border); }
+
+    .edu-cgpa-block { text-align: right; flex-shrink: 0; }
+    .cgpa-num {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(145deg, var(--soft-cream), var(--caramel));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cgpa-label {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+      margin-top: 0.3rem;
+    }
+    @media (max-width: 768px) { .edu-cgpa-block { text-align: left; } }
+
+    /* =====================================================
+       CERTIFICATIONS SECTION
+    ===================================================== */
+    #certifications {
+      padding: 9rem 0;
+      background:
+        linear-gradient(180deg,
+          var(--dark-choc) 0%,
+          #3d2820 100%);
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .cert-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5.5vw, 5rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--soft-cream);
+      margin-bottom: 4rem;
+    }
+
+    .cert-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: center;
+      border: 1px solid var(--border-dark);
+      padding: 3rem 4rem;
+      background:
+        linear-gradient(140deg,
+          rgba(73,48,37,0.45) 0%,
+          rgba(48,32,25,0.35) 100%);
+      transition: border-color 0.35s ease;
+      position: relative; overflow: hidden;
+    }
+    .cert-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--mocha), transparent);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .cert-card:hover { border-color: rgba(181,141,107,0.35); }
+    .cert-card:hover::after { opacity: 1; }
+
+    @media (max-width: 768px) { .cert-card { grid-template-columns: 1fr; padding: 2rem; gap: 1.5rem; } }
+
+    .cert-name {
+      font-family: var(--font-heading);
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      font-weight: 600;
+      color: var(--warm-beige);
+      margin-bottom: 0.5rem;
+    }
+    .cert-issuer {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+    }
+
+    .cert-visual {
+      width: 160px; height: 110px;
+      border: 1px dashed rgba(103,70,50,0.5);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 0.4rem;
+      flex-shrink: 0;
+      background: rgba(28,20,17,0.4);
+    }
+    .cert-visual-label {
+      font-size: 0.52rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mocha);
+      text-align: center;
+    }
+    .cert-visual svg { opacity: 0.3; width: 20px; height: 20px; color: var(--latte); }
+
+    /* =====================================================
+       LEADERSHIP SECTION
+    ===================================================== */
+    #leadership {
+      padding: 9rem 0;
+      background:
+        linear-gradient(170deg,
+          var(--espresso) 0%,
+          var(--dark-roast) 100%);
+    }
+
+    .leadership-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5.5vw, 5rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--soft-cream);
+      margin-bottom: 4rem;
+    }
+
+    .leadership-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      border-top: 1px solid var(--border-dark);
+      padding: 3rem 0;
+    }
+    @media (max-width: 768px) {
+      .leadership-item { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+
+    .leadership-role {
+      font-family: var(--font-heading);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 600;
+      color: var(--warm-beige);
+      margin-bottom: 0.5rem;
+    }
+    .leadership-org {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+    }
+    .leadership-desc {
+      font-size: 0.93rem;
+      line-height: 1.78;
+      color: var(--latte);
+    }
+
+    /* =====================================================
+       LANGUAGES SECTION
+    ===================================================== */
+    #languages {
+      padding: 6rem 0;
+      background:
+        linear-gradient(90deg,
+          var(--dark-choc) 0%,
+          var(--roasted) 50%,
+          var(--dark-choc) 100%);
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+      position: relative;
+    }
+    #languages::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 50% 100% at 50% 50%,
+        rgba(28,20,17,0.4) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .languages-inner {
+      display: flex; align-items: center; gap: 4rem;
+      flex-wrap: wrap; position: relative;
+    }
+    .lang-label-main {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--mocha);
+      flex-shrink: 0;
+    }
+    .lang-list { display: flex; gap: 3.5rem; flex-wrap: wrap; }
+
+    .lang-item { display: flex; flex-direction: column; gap: 0.3rem; }
+    .lang-name {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--warm-beige);
+    }
+    .lang-script {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--hazelnut);
+    }
+
+    /* =====================================================
+       CONTACT SECTION
+    ===================================================== */
+    #contact {
+      padding: 10rem 0 8rem;
+      background:
+        linear-gradient(170deg,
+          var(--dark-roast) 0%,
+          #231915 55%,
+          var(--espresso) 100%);
+      position: relative;
+    }
+    #contact::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 80%,
+        rgba(103,70,50,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .contact-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(3.5rem, 10vw, 10rem);
+      font-weight: 700;
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+      color: var(--soft-cream);
+      margin-bottom: 1rem;
+    }
+    .contact-heading span {
+      display: block;
+      /* Tonal gradient on second line */
+      background: linear-gradient(135deg, var(--warm-beige) 0%, var(--latte) 70%, var(--hazelnut) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .contact-sub {
+      font-size: 0.98rem;
+      color: var(--latte);
+      line-height: 1.78;
+      max-width: 420px;
+      margin-bottom: 4rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--border-dark);
+      background:
+        linear-gradient(140deg,
+          rgba(73,48,37,0.3) 0%,
+          rgba(48,32,25,0.2) 100%);
+    }
+    @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .contact-block {
+      padding: 3rem;
+      border-right: 1px solid var(--border-dark);
+    }
+    .contact-block:last-child { border-right: none; }
+    @media (max-width: 768px) {
+      .contact-block { border-right: none; border-bottom: 1px solid var(--border-dark); }
+      .contact-block:last-child { border-bottom: none; }
+    }
+
+    .contact-block-label {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+      margin-bottom: 0.9rem;
+    }
+    .contact-value {
+      font-family: var(--font-heading);
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-weight: 500;
+      color: var(--warm-beige);
+      transition: color 0.3s ease;
+    }
+    .contact-value:hover { color: var(--caramel); }
+
+    .contact-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-top: 4rem;
+    }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+    footer {
+      border-top: 1px solid var(--border-dark);
+      padding: 2.5rem 3rem;
+      background:
+        linear-gradient(180deg,
+          var(--espresso) 0%,
+          var(--dark-roast) 100%);
+    }
+
+    .footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+
+    .footer-name {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--warm-beige);
+    }
+    .footer-name-dot { color: var(--caramel); }
+    .footer-tagline {
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mocha);
+      margin-top: 0.3rem;
+    }
+
+    .footer-mid {
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mocha);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .footer-right { display: flex; align-items: center; gap: 1.5rem; }
+    .footer-copy {
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--mocha);
+    }
+
+    .back-to-top {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--hazelnut);
+      background: none;
+      border: 1px solid var(--border-dark);
+      padding: 0.5rem 0.9rem;
+      transition: color 0.3s ease, border-color 0.3s ease,
+                  background 0.3s ease;
+    }
+    .back-to-top:hover {
+      color: var(--caramel);
+      border-color: rgba(181,141,107,0.4);
+      background: rgba(181,141,107,0.06);
+    }
+
+    /* =====================================================
+       DECORATIVE ACCENT DOT
+    ===================================================== */
+    .accent-dot { color: var(--caramel); }
+
+    /* =====================================================
+       HORIZONTAL DIVIDER (tonal gradient)
+    ===================================================== */
+    .tonal-divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        var(--border-dark) 20%,
+        var(--border-dark) 80%,
+        transparent 100%);
+    }
+
+    /* ============================================================
+       LIQUID ANIMATIONS — DALVIN. PORTFOLIO
+       1. Morphing liquid blob inside the glass dock
+       2. Click ripple on nav links
+       3. Hero ambient hazelnut orbs
+       4. Scroll-liquid section reveal lines
+       5. SVG displacement refraction on the dock
+    ============================================================ */
+
+    /* ── 1. LIQUID BLOB — morphing highlight inside the dock ──
+       A single absolutely-positioned element that moves via
+       JS (left/width), morphs border-radius via keyframe, and
+       uses a feDisplacementMap SVG filter for the watery wobble. */
+    #nav-liquid-blob {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      height: calc(100% - 14px);
+      border-radius: 100px;
+      pointer-events: none;
+      z-index: 0;
+      /* Warm caramel glass surface */
+      background:
+        linear-gradient(160deg,
+          rgba(243,235,221,0.19) 0%,
+          rgba(181,141,107,0.13) 45%,
+          rgba(103,70,50,0.07)  100%);
+      border: 1px solid rgba(181,141,107,0.32);
+      box-shadow:
+        inset 0  2px 0 rgba(243,235,221,0.28),
+        inset 0 -1px 0 rgba(28,20,17,0.22),
+        0 4px 20px rgba(28,20,17,0.30),
+        0 0  28px rgba(181,141,107,0.12);
+      /* SVG displacement filter for the watery-wobble refraction */
+      filter: url(#liquid-blob-filter);
+      /* Smooth left/width transitions — the "flow" between items */
+      transition:
+        left   0.52s cubic-bezier(0.34,1.20,0.64,1),
+        width  0.52s cubic-bezier(0.34,1.20,0.64,1),
+        opacity 0.30s ease;
+      opacity: 0;
+      will-change: left, width;
+    }
+    #nav-liquid-blob.visible { opacity: 1; }
+
+    /* Animate border-radius to give the blob an organic, non-pill shape */
+    @keyframes blob-morph {
+      0%   { border-radius: 100px 100px 100px 100px / 100px 100px 100px 100px; }
+      25%  { border-radius:  80px 100px 90px 110px /  95px 85px 105px 95px; }
+      50%  { border-radius: 110px  85px 100px  90px / 100px 110px 85px 100px; }
+      75%  { border-radius:  90px 110px  80px 100px /  85px 95px 110px 90px; }
+      100% { border-radius: 100px 100px 100px 100px / 100px 100px 100px 100px; }
+    }
+    #nav-liquid-blob.visible {
+      animation: blob-morph 4.8s ease-in-out infinite;
+    }
+
+    /* ── 2. CLICK RIPPLE ── */
+    .nav-ripple {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(circle,
+        rgba(208,185,157,0.28) 0%,
+        rgba(181,141,107,0.12) 40%,
+        transparent 72%);
+      /* SVG distortion filter on ripple too */
+      filter: url(#liquid-blob-filter);
+      animation: ripple-expand 0.80s cubic-bezier(0.16,1,0.3,1) forwards;
+      z-index: 10;
+    }
+    @keyframes ripple-expand {
+      0%   { transform: translate(-50%,-50%) scale(0);   opacity: 1;   }
+      60%  { transform: translate(-50%,-50%) scale(1);   opacity: 0.7; }
+      100% { transform: translate(-50%,-50%) scale(1.5); opacity: 0;   }
+    }
+
+    /* ── 3. HERO AMBIENT ORBS ──
+       Canvas-free: three large blurred divs animated on independent
+       slow Lissajous paths via CSS custom-property animation. */
+    .hero-liquid-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      will-change: transform;
+      mix-blend-mode: screen;
+      z-index: 1;
+    }
+    .hero-liquid-orb-1 {
+      width: 55vw; height: 55vw;
+      top: -10%; left: -12%;
+      background: radial-gradient(circle at 40% 40%,
+        rgba(103,70,50,0.22) 0%,
+        rgba(72,46,32,0.10)  45%,
+        transparent          72%);
+      filter: blur(72px);
+      animation: orb-drift-1 22s ease-in-out infinite alternate;
+    }
+    .hero-liquid-orb-2 {
+      width: 45vw; height: 45vw;
+      top: 10%; right: -8%;
+      background: radial-gradient(circle at 60% 35%,
+        rgba(128,91,67,0.18) 0%,
+        rgba(103,70,50,0.08) 50%,
+        transparent          74%);
+      filter: blur(80px);
+      animation: orb-drift-2 28s ease-in-out infinite alternate;
+    }
+    .hero-liquid-orb-3 {
+      width: 38vw; height: 38vw;
+      bottom: 5%; left: 20%;
+      background: radial-gradient(circle at 50% 55%,
+        rgba(155,118,91,0.14) 0%,
+        rgba(128,91,67,0.07)  50%,
+        transparent           72%);
+      filter: blur(90px);
+      animation: orb-drift-3 34s ease-in-out infinite alternate;
+    }
+    @keyframes orb-drift-1 {
+      0%   { transform: translate(0,     0)      scale(1.00); opacity: 0.70; }
+      33%  { transform: translate(5vw,  4vh)     scale(1.08); opacity: 0.85; }
+      66%  { transform: translate(2vw,  10vh)    scale(0.95); opacity: 0.60; }
+      100% { transform: translate(-3vw, 6vh)     scale(1.05); opacity: 0.80; }
+    }
+    @keyframes orb-drift-2 {
+      0%   { transform: translate(0,    0)       scale(1.00); opacity: 0.60; }
+      33%  { transform: translate(-4vw, 7vh)     scale(1.06); opacity: 0.80; }
+      66%  { transform: translate(-8vw, 2vh)     scale(0.92); opacity: 0.72; }
+      100% { transform: translate(-2vw, -5vh)    scale(1.10); opacity: 0.65; }
+    }
+    @keyframes orb-drift-3 {
+      0%   { transform: translate(0,    0)       scale(1.00); opacity: 0.55; }
+      40%  { transform: translate(6vw,  -4vh)    scale(1.12); opacity: 0.75; }
+      80%  { transform: translate(-4vw,  3vh)    scale(0.90); opacity: 0.65; }
+      100% { transform: translate(3vw,   2vh)    scale(1.04); opacity: 0.58; }
+    }
+
+    /* ── 4. SCROLL LIQUID LINE — decorative animated caramel bar
+       that runs horizontally between sections on scroll-reveal.   */
+    .liquid-section-line {
+      display: block;
+      width: 0;
+      height: 1px;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg,
+        var(--mocha),
+        var(--caramel) 55%,
+        rgba(208,185,157,0.4) 100%);
+      transition: width 1.1s cubic-bezier(0.16,1,0.3,1);
+      border-radius: 100px;
+    }
+    .liquid-section-line.drawn { width: 100%; }
+
+    /* ── 5. DOCK SHIMMER STREAK ──
+       A thin bright streak that sweeps across the dock glass
+       surface once on load, then again on each hover-enter.       */
+    .nav-glass-dock .dock-shimmer {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 60px;
+      pointer-events: none;
+      z-index: 20;
+      background: linear-gradient(105deg,
+        transparent 0%,
+        rgba(243,235,221,0.00) 30%,
+        rgba(243,235,221,0.22) 50%,
+        rgba(208,185,157,0.10) 65%,
+        transparent 100%);
+      border-radius: 100px;
+      /* Start off-left; JS moves it via translateX */
+      transform: translateX(-80px);
+      transition: none;
+      opacity: 0;
+    }
+    .nav-glass-dock .dock-shimmer.sweeping {
+      animation: shimmer-sweep 0.9s cubic-bezier(0.4,0,0.6,1) forwards;
+    }
+    @keyframes shimmer-sweep {
+      0%   { transform: translateX(-80px);   opacity: 0;   }
+      15%  { opacity: 1; }
+      85%  { opacity: 0.7; }
+      100% { transform: translateX(calc(var(--dock-w, 900px) + 80px)); opacity: 0; }
+    }
+
+    /* ── Reduced motion — disable all liquid animations ── */
+    @media (prefers-reduced-motion: reduce) {
+      #nav-liquid-blob                { transition: none !important; animation: none !important; }
+      .nav-ripple                     { animation: none !important; opacity: 0 !important; }
+      .hero-liquid-orb                { animation: none !important; }
+      .liquid-section-line            { transition: none !important; width: 100%; }
+      .dock-shimmer                   { display: none !important; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════
+       GLOBAL SVG FILTERS — referenced by id from CSS
+       Rendered at 0×0 so they're invisible but active.
+  ════════════════════════════════════════════════════ -->
+  <svg class="hero-svg-filters" aria-hidden="true" focusable="false">
+    <defs>
+
+      <!-- Existing hazelnut wordmark glow (3-pass Gaussian + feColorMatrix) -->
+      <filter id="hazelnut-glow" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6"  result="blur1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="blur2"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="38" result="blur3"/>
+        <feMerge result="blurMerge">
+          <feMergeNode in="blur1"/>
+          <feMergeNode in="blur2"/>
+          <feMergeNode in="blur3"/>
+        </feMerge>
+        <feColorMatrix in="blurMerge" type="matrix"
+          values="0.72 0   0   0  0
+                  0    0.44 0  0  0
+                  0    0   0.26 0  0
+                  0    0   0   0.72 0"
+          result="coloredBlur"/>
+        <feMerge>
+          <feMergeNode in="coloredBlur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <!-- Liquid blob / ripple displacement filter
+           feTurbulence produces an animated organic noise field;
+           feDisplacementMap warps its input (the blob / ripple)
+           to give a water-wobble distortion.                      -->
+      <filter id="liquid-blob-filter" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+        <feTurbulence
+          id="blob-turbulence"
+          type="turbulence"
+          baseFrequency="0.012 0.018"
+          numOctaves="3"
+          seed="8"
+          result="turbNoise"/>
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="turbNoise"
+          scale="9"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="displaced"/>
+        <feGaussianBlur in="displaced" stdDeviation="0.6" result="softened"/>
+        <feComposite in="softened" in2="SourceGraphic" operator="over"/>
+      </filter>
+
+    </defs>
+  </svg>
+
+  <!-- Cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ========================================
+       LOADER
+  ======================================== -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-word">
+        <span style="animation-delay:0s">D</span><span
+          style="animation-delay:0.06s">A</span><span
+          style="animation-delay:0.12s">L</span><span
+          style="animation-delay:0.18s">V</span><span
+          style="animation-delay:0.24s">I</span><span
+          style="animation-delay:0.3s">N</span><span
+          style="animation-delay:0.36s" class="loader-dot-span">.</span>
+      </div>
+      <div class="loader-sub">Curiosity in Motion</div>
+    </div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- ========================================
+       LIQUID GLASS NAVIGATION
+  ======================================== -->
+  <!-- ========================================
+       LIQUID GLASS NAVIGATION — REDESIGNED
+  ======================================== -->
+  <nav id="main-nav" aria-label="Main navigation">
+
+    <!-- Mobile wordmark (only visible on ≤768px, outside the dock) -->
+    <a href="#hero" class="nav-logo-mobile" aria-label="DALVIN. — Back to top">
+      DALVIN<span class="nav-logo-dot">.</span>
+    </a>
+
+    <!-- ── THE GRAND GLASS DOCK (desktop + tablet) ── -->
+    <div class="nav-glass-dock" role="presentation">
+
+      <!-- Liquid morphing blob — moves between active links -->
+      <div id="nav-liquid-blob" aria-hidden="true"></div>
+      <!-- Shimmer light streak — sweeps on hover-enter -->
+      <div class="dock-shimmer" aria-hidden="true"></div>
+
+      <!-- Wordmark anchor — left of dock -->
+      <a href="#hero" class="nav-logo" aria-label="DALVIN. — Back to top">
+        DALVIN<span class="nav-logo-dot">.</span>
+      </a>
+
+      <!-- Thin vertical divider -->
+      <div class="nav-divider" aria-hidden="true"></div>
+
+      <!-- Five section links — spread across the dock -->
+      <ul class="nav-links" id="nav-links" role="list">
+        <li role="listitem"><a href="#about"     onclick="closeMenu()">About</a></li>
+        <li role="listitem"><a href="#projects"  onclick="closeMenu()">Projects</a></li>
+        <li role="listitem"><a href="#skills"    onclick="closeMenu()">Skills</a></li>
+        <li role="listitem"><a href="#education" onclick="closeMenu()">Education</a></li>
+        <li role="listitem"><a href="#contact"   onclick="closeMenu()">Contact</a></li>
+      </ul>
+
+      <!-- Availability capsule — right edge of dock -->
+      <div class="availability-pill" aria-label="Currently open to opportunities">
+        <div class="availability-dot" aria-hidden="true"></div>
+        Open to Opportunities
+      </div>
+
+    </div>
+
+    <!-- Mobile hamburger (only visible on ≤768px) -->
+    <button class="nav-mobile-toggle" id="mobile-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            onclick="toggleMenu(this)">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+
+  </nav>
+
+  <!-- Mobile full-screen overlay — rendered outside <nav> for clean stacking -->
+  <ul class="nav-mobile-overlay" id="nav-mobile-overlay" role="list" aria-hidden="true">
+    <button class="nav-overlay-close" onclick="closeMenu()" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <li role="listitem"><a href="#about"     onclick="closeMenu()">About</a></li>
+    <li role="listitem"><a href="#projects"  onclick="closeMenu()">Projects</a></li>
+    <li role="listitem"><a href="#skills"    onclick="closeMenu()">Skills</a></li>
+    <li role="listitem"><a href="#education" onclick="closeMenu()">Education</a></li>
+    <li role="listitem"><a href="#contact"   onclick="closeMenu()">Contact</a></li>
+  </ul>
+
+  <!-- ========================================
+       HERO — CINEMATIC PHOTO BACKGROUND
+  ======================================== -->
+  <section id="hero">
+
+    <!-- The photograph -->
+    <div class="hero-photo-wrap">
+      <img
+        id="hero-photo"
+        class="hero-photo"
+        src="assets/Dalvin.jpeg"
+        alt="Dalvin A. — Computer Science & Engineering Student"
+        loading="eager"
+        fetchpriority="high"
+        onload="this.classList.add('loaded')"
+        onerror="document.getElementById('hero-photo-fallback').style.display='block'; this.style.display='none';"
+      />
+      <!-- Fallback gradient if image fails to load -->
+      <div id="hero-photo-fallback" style="display:none; position:absolute; inset:0;
+        background: linear-gradient(165deg, var(--dark-roast) 0%, #231915 45%, var(--espresso) 100%);"></div>
+    </div>
+
+    <!-- Cinematic overlay stack -->
+    <div class="hero-overlay-base"></div>
+    <div class="hero-overlay-grade"></div>
+    <div class="hero-overlay-vignette"></div>
+    <div class="hero-overlay-grain"></div>
+
+    <!-- Ambient liquid hazelnut orbs — slow-drifting atmosphere -->
+    <div class="hero-liquid-orb hero-liquid-orb-1" aria-hidden="true"></div>
+    <div class="hero-liquid-orb hero-liquid-orb-2" aria-hidden="true"></div>
+    <div class="hero-liquid-orb hero-liquid-orb-3" aria-hidden="true"></div>
+
+    <!-- Hero content -->
+    <div class="hero-layout">
+
+      <div class="hero-left">
+
+        <div class="hero-eyebrow reveal">
+          <div class="hero-eyebrow-line"></div>
+          <span class="hero-eyebrow-text">Portfolio — 2026</span>
+        </div>
+
+        <span class="hero-name reveal reveal-delay-1">DALVIN<span class="hero-name-dot">.</span></span>
+
+        <div class="hero-tagline reveal reveal-delay-2">Curiosity in Motion.</div>
+
+        <div class="hero-designation reveal reveal-delay-3">
+          <span class="hero-designation-text">Computer Science &amp; Engineering Student</span>
+          <div class="hero-designation-sep"></div>
+          <span class="hero-designation-text">PES Institute of Technology</span>
+        </div>
+
+        <p class="hero-intro reveal reveal-delay-3">
+          Exploring technology, experimenting with ideas, and building solutions that make a difference.
+        </p>
+
+        <div class="hero-location reveal reveal-delay-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          Karnataka, India
+        </div>
+
+        <div class="hero-actions reveal reveal-delay-4">
+          <a href="#projects" class="btn-primary">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Explore My Work
+          </a>
+          <a href="#" class="btn-secondary" aria-label="Download Resume — add PDF to assets folder">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Resume
+          </a>
+        </div>
+
+        <div class="hero-social reveal reveal-delay-5">
+          <a href="https://linkedin.com" target="_blank" rel="noopener" class="hero-social-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+            </svg>
+            LinkedIn
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener" class="hero-social-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+            GitHub
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Right column — portrait card -->
+      <div class="hero-right">
+        <div class="hero-portrait-card">
+
+          <!-- Floating availability badge -->
+          <div class="hero-portrait-badge">
+            <div class="hero-portrait-badge-dot"></div>
+            Open to Opportunities
+          </div>
+
+          <!-- Caramel corner accent -->
+          <div class="hero-portrait-corner"></div>
+
+          <!-- Photo with overflow clip for zoom effect -->
+          <div class="hero-portrait-overflow">
+            <img
+              class="hero-portrait-img"
+              src="assets/Dalvin.jpeg"
+              alt="Dalvin A."
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+
+          <!-- Glass frame overlay -->
+          <div class="hero-portrait-frame"></div>
+
+          <!-- Nameplate at bottom -->
+          <div class="hero-portrait-nameplate">
+            <span class="hero-portrait-name">Dalvin A.</span>
+            <span class="hero-portrait-title">CS&amp;E Student · PES Institute</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-scroll-indicator">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+
+  </section>
+
+  <!-- ========================================
+       ABOUT
+  ======================================== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <div>
+          <div class="section-label reveal">01 — About</div>
+          <h2 class="about-heading reveal reveal-delay-1">
+            Beyond<br/>
+            <em>the Screen.</em>
+          </h2>
+          <p class="about-text reveal reveal-delay-2">
+            I'm <strong>Dalvin</strong>, a Computer Science and Engineering student at
+            <strong>PES Institute of Technology and Management</strong>, Shivamogga.
+          </p>
+          <p class="about-text reveal reveal-delay-3">
+            I have foundational knowledge of <strong>C</strong> and beginner-level
+            <strong>Python</strong>, with an interest in software development
+            and practical hardware-based projects.
+          </p>
+          <p class="about-text reveal reveal-delay-4">
+            I enjoy collaborating on academic projects, exploring new technologies,
+            and developing ideas into practical solutions.
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-2">
+          <div class="about-info-panel">
+            <div class="info-row">
+              <span class="info-label">Name</span>
+              <span class="info-value">Dalvin A.</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Field</span>
+              <span class="info-value">Computer Science &amp; Engineering</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">College</span>
+              <span class="info-value">PES Institute of Technology and Management, Shivamogga</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">University</span>
+              <span class="info-value">Visvesvaraya Technological University (VTU)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Period</span>
+              <span class="info-value">2025–2029 (Expected)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">CGPA</span>
+              <span class="info-value cgpa-highlight">8.4 / 10</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       PROJECTS
+  ======================================== -->
+  <section id="projects">
+    <div class="container">
+
+      <div class="section-label reveal">02 — Selected Work</div>
+      <h2 class="projects-heading reveal reveal-delay-1">
+        Selected<br/>Work<span class="accent-dot">.</span>
+      </h2>
+      <p class="projects-sub reveal reveal-delay-2">
+        Some ideas I've explored, projects I've collaborated on, and things I'm building.
+      </p>
+
+      <!-- PROJECT 01 — QUEUELESS -->
+      <div class="project-item reveal">
+        <div class="project-left">
+          <div class="project-number">PROJECT 01</div>
+          <h3 class="project-title">QueueLess</h3>
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+            <span class="project-category">Web Application</span>
+            <span class="project-status-pill">
+              <span class="status-dot"></span>In Development
+            </span>
+          </div>
+          <p class="project-desc">
+            A web application concept aimed at streamlining student queues and reducing waiting times at college administrative offices. The project focuses on improving access to and efficiency of office services.
+          </p>
+          <a href="#" class="project-link">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub — Coming Soon
+          </a>
+        </div>
+        <div>
+          <div class="project-visual project-visual-queueless">
+            <div class="queue-visual">
+              <div class="queue-ticket ticket-active">
+                <span class="ticket-num">001</span>
+                <div class="ticket-bar"><div class="ticket-fill" style="width:85%"></div></div>
+                <span class="ticket-status">Active</span>
+              </div>
+              <div class="queue-ticket">
+                <span class="ticket-num">002</span>
+                <div class="ticket-bar"><div class="ticket-fill" style="width:0%"></div></div>
+                <span class="ticket-status">Waiting</span>
+              </div>
+              <div class="queue-ticket">
+                <span class="ticket-num">003</span>
+                <div class="ticket-bar"><div class="ticket-fill" style="width:0%"></div></div>
+                <span class="ticket-status">Waiting</span>
+              </div>
+              <div class="queue-ticket">
+                <span class="ticket-num">004</span>
+                <div class="ticket-bar"><div class="ticket-fill" style="width:0%"></div></div>
+                <span class="ticket-status">Waiting</span>
+              </div>
+            </div>
+            <div class="img-placeholder">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              Add Project Screenshot
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 02 — HIGH BEAM -->
+      <div class="project-item reveal">
+        <div class="project-left">
+          <div class="project-number">PROJECT 02</div>
+          <h3 class="project-title">High Beam Dimmer &amp; Dipper Switching System</h3>
+          <div style="margin-bottom:0.5rem;">
+            <span class="project-category">Team Hardware Project</span>
+          </div>
+          <p class="project-desc">
+            Collaborated on a hardware model for switching vehicle headlights between high and low beam modes, with the aim of reducing glare for oncoming traffic and supporting safer night driving.
+          </p>
+          <a href="#" class="project-link">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub — Placeholder
+          </a>
+        </div>
+        <div>
+          <div class="project-visual project-visual-highbeam">
+            <div class="highbeam-visual">
+              <div class="beam-diagram">
+                <div class="beam-source"><div class="beam-core"></div></div>
+                <div class="beam-rays">
+                  <div class="beam-ray" style="width:60px"></div>
+                  <div class="beam-ray" style="width:40px;opacity:0.6"></div>
+                  <div class="beam-ray" style="width:28px;opacity:0.35"></div>
+                </div>
+              </div>
+              <div class="beam-label">Automatic Beam Switching</div>
+              <div class="beam-toggle">
+                <div class="toggle-btn">Low Beam</div>
+                <div class="toggle-btn active-beam">High Beam</div>
+              </div>
+            </div>
+            <div class="img-placeholder">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              Add Project Screenshot
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 03 — POSTURE CHAIR -->
+      <div class="project-item reveal">
+        <div class="project-left">
+          <div class="project-number">PROJECT 03</div>
+          <h3 class="project-title">Smart Posture Correcting Chair</h3>
+          <div style="margin-bottom:0.5rem;">
+            <span class="project-category">Team Hardware Project</span>
+          </div>
+          <p class="project-desc">
+            Collaborated on a hardware model designed to monitor sitting posture and encourage posture awareness through a sensor-based concept.
+          </p>
+          <a href="#" class="project-link">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub — Placeholder
+          </a>
+        </div>
+        <div>
+          <div class="project-visual project-visual-posture">
+            <div class="posture-visual">
+              <div class="chair-diagram">
+                <div class="chair-back">
+                  <div class="sensor-dot sensor-dot-1"></div>
+                  <div class="sensor-dot sensor-dot-2"></div>
+                </div>
+                <div class="chair-seat"></div>
+                <div class="chair-leg-l"></div>
+                <div class="chair-leg-r"></div>
+              </div>
+              <div class="posture-label">Posture Monitor</div>
+              <div class="posture-bars">
+                <div class="posture-bar good"  style="height:28px"></div>
+                <div class="posture-bar good"  style="height:24px"></div>
+                <div class="posture-bar"       style="height:16px"></div>
+                <div class="posture-bar good"  style="height:30px"></div>
+                <div class="posture-bar"       style="height:13px"></div>
+                <div class="posture-bar good"  style="height:26px"></div>
+              </div>
+            </div>
+            <div class="img-placeholder">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              Add Project Screenshot
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================
+       SKILLS
+  ======================================== -->
+  <section id="skills">
+    <div class="container">
+
+      <div class="section-label reveal">03 — Skills</div>
+      <h2 class="skills-heading reveal reveal-delay-1">
+        Tools of<br/>the Trade<span class="accent-dot">.</span>
+      </h2>
+
+      <div class="skills-grid reveal reveal-delay-2">
+        <div class="skills-block">
+          <div class="skills-block-label">Programming</div>
+          <div class="skill-item">
+            <span class="skill-name">C</span>
+            <span class="skill-level">Fundamentals</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Python</span>
+            <span class="skill-level">Beginner</span>
+          </div>
+        </div>
+        <div class="skills-block">
+          <div class="skills-block-label">Development Tools</div>
+          <div class="skill-item">
+            <span class="skill-name">Visual Studio Code</span>
+            <span class="skill-level">Editor</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Git</span>
+            <span class="skill-level">Version Control</span>
+          </div>
+        </div>
+        <div class="skills-block">
+          <div class="skills-block-label">Platforms</div>
+          <div class="skill-item">
+            <span class="skill-name">GitHub</span>
+            <span class="skill-level">Collaboration</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Arduino IDE</span>
+            <span class="skill-level">Hardware</span>
+          </div>
+        </div>
+        <div class="skills-block">
+          <div class="skills-block-label">Interests</div>
+          <div class="skill-item">
+            <span class="skill-name">Software Development</span>
+            <span class="skill-level">Exploring</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Hardware Projects</span>
+            <span class="skill-level">Practical</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================
+       EDUCATION
+  ======================================== -->
+  <section id="education">
+    <div class="container">
+
+      <div class="section-label reveal">04 — Education</div>
+      <h2 class="education-heading reveal reveal-delay-1">
+        The Academic<br/>Journey<span class="accent-dot">.</span>
+      </h2>
+
+      <div class="education-card reveal reveal-delay-2">
+        <div>
+          <h3 class="edu-degree">B.E. in Computer Science<br/>and Engineering</h3>
+          <p class="edu-institution">PES Institute of Technology and Management, Shivamogga</p>
+          <p class="edu-university">Visvesvaraya Technological University (VTU)</p>
+          <div class="edu-period">
+            <span>2025 – 2029 (Expected)</span>
+            <div class="edu-period-dot"></div>
+            <span>Full Time</span>
+          </div>
+        </div>
+        <div class="edu-cgpa-block">
+          <div class="cgpa-num">8.4</div>
+          <div class="cgpa-label">CGPA / 10</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================
+       CERTIFICATIONS
+  ======================================== -->
+  <section id="certifications">
+    <div class="container">
+
+      <div class="section-label reveal">05 — Certifications</div>
+      <h2 class="cert-heading reveal reveal-delay-1">
+        Always<br/>Learning<span class="accent-dot">.</span>
+      </h2>
+
+      <div class="cert-card reveal reveal-delay-2">
+        <div>
+          <h3 class="cert-name">Introduction to Artificial Intelligence</h3>
+          <div class="cert-issuer">Simplilearn</div>
+        </div>
+        <div class="cert-visual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+          <span class="cert-visual-label">Certificate Image<br/>Placeholder</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================
+       LEADERSHIP
+  ======================================== -->
+  <section id="leadership">
+    <div class="container">
+
+      <div class="section-label reveal">06 — Leadership</div>
+      <h2 class="leadership-heading reveal reveal-delay-1">
+        Beyond<br/>Technology<span class="accent-dot">.</span>
+      </h2>
+
+      <div class="leadership-item reveal reveal-delay-2">
+        <div>
+          <h3 class="leadership-role">College Event Coordinator</h3>
+          <div class="leadership-org" style="margin-top:0.4rem">
+            PES Institute of Technology and Management
+          </div>
+        </div>
+        <div>
+          <p class="leadership-desc">
+            Supported college event coordination and related organizing activities. Contributed to the planning and execution of academic and cultural events, developing practical experience in collaboration and organizational management.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================
+       LANGUAGES
+  ======================================== -->
+  <section id="languages">
+    <div class="container">
+      <div class="languages-inner">
+        <div class="lang-label-main reveal">Languages</div>
+        <div class="lang-list">
+          <div class="lang-item reveal reveal-delay-1">
+            <span class="lang-name">English</span>
+            <span class="lang-script">Proficient</span>
+          </div>
+          <div class="lang-item reveal reveal-delay-2">
+            <span class="lang-name">Kannada</span>
+            <span class="lang-script">ಕನ್ನಡ — Native</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       CONTACT
+  ======================================== -->
+  <section id="contact">
+    <div class="container">
+
+      <div class="section-label reveal">07 — Contact</div>
+
+      <h2 class="contact-heading reveal reveal-delay-1">
+        Have an Idea?
+        <span>Let's Connect<span class="accent-dot">.</span></span>
+      </h2>
+
+      <p class="contact-sub reveal reveal-delay-2">
+        Always interested in learning, collaborating, and exploring new opportunities.
+      </p>
+
+      <div class="contact-grid reveal reveal-delay-3">
+        <div class="contact-block">
+          <div class="contact-block-label">Email</div>
+          <a href="mailto:dalvinnvm@gmail.com" class="contact-value">
+            dalvinnvm@gmail.com
+          </a>
+        </div>
+        <div class="contact-block">
+          <div class="contact-block-label">Location</div>
+          <span class="contact-value" style="cursor:default">
+            Bhadravathi, Karnataka, India
+          </span>
+        </div>
+      </div>
+
+      <div class="contact-actions reveal reveal-delay-4">
+        <a href="mailto:dalvinnvm@gmail.com" class="btn-primary">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          Send a Message
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn-secondary">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn Profile
+        </a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn-secondary">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          GitHub — Add URL
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================
+       FOOTER
+  ======================================== -->
+  <footer>
+    <div class="footer-inner">
+
+      <div>
+        <div class="footer-name">DALVIN<span class="footer-name-dot">.</span></div>
+        <div class="footer-tagline">Curiosity in Motion</div>
+      </div>
+
+      <div class="footer-mid">
+        Computer Science &amp; Engineering<br/>
+        PES Institute of Technology and Management
+      </div>
+
+      <div class="footer-right">
+        <span class="footer-copy">© 2026 Dalvin A.</span>
+        <button class="back-to-top" onclick="scrollToTop()" aria-label="Back to top">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+          Top
+        </button>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========================================
+       JAVASCRIPT
+  ======================================== -->
+  <script>
+    // ===== LOADER =====
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+        checkReveals();
+      }, 1600);
+    });
+
+    // ===== CUSTOM CURSOR =====
+    const cursorDot  = document.getElementById('cursor-dot');
+    const cursorRing = document.getElementById('cursor-ring');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.addEventListener('mousemove', e => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursorDot.style.left = mouseX + 'px';
+        cursorDot.style.top  = mouseY + 'px';
+      });
+
+      (function animRing() {
+        ringX += (mouseX - ringX) * 0.11;
+        ringY += (mouseY - ringY) * 0.11;
+        cursorRing.style.left = ringX + 'px';
+        cursorRing.style.top  = ringY + 'px';
+        requestAnimationFrame(animRing);
+      })();
+
+      document.querySelectorAll('a, button, .project-item, .skill-item, .education-card, .cert-card').forEach(el => {
+        el.addEventListener('mouseenter', () => cursorRing.classList.add('hovering'));
+        el.addEventListener('mouseleave', () => cursorRing.classList.remove('hovering'));
+      });
+    }
+
+    // ===== HERO PARALLAX =====
+    const heroPhoto = document.getElementById('hero-photo');
+    let ticking = false;
+
+    function applyParallax() {
+      if (!heroPhoto) return;
+      const scrollY = window.scrollY;
+      const heroHeight = document.getElementById('hero').offsetHeight;
+      if (scrollY <= heroHeight) {
+        // Translate photo up at 38% of scroll speed — parallax depth effect
+        // origin matches updated object-position (50% 20%) — atmospheric backdrop
+        const offset = scrollY * 0.38;
+        heroPhoto.style.transform = `scale(1) translateY(${offset}px)`;
+      }
+      ticking = false;
+    }
+
+    // ===== NAV SCROLL BEHAVIOUR =====
+    const nav = document.getElementById('main-nav');
+
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+      updateActiveNav();
+      checkReveals();
+      // Parallax — throttled via requestAnimationFrame
+      if (!ticking && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        requestAnimationFrame(applyParallax);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    function updateActiveNav() {
+      const ids = ['about','projects','skills','education','certifications','leadership','contact'];
+      // Sync both dock links and mobile overlay links
+      const dockLinks    = document.querySelectorAll('.nav-links a');
+      const overlayLinks = document.querySelectorAll('.nav-mobile-overlay a');
+      let current = '';
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 180) current = id;
+      });
+      [...dockLinks, ...overlayLinks].forEach(link => {
+        link.classList.toggle('active',
+          link.getAttribute('href') === '#' + current);
+      });
+    }
+
+    // ===== MOBILE MENU =====
+    function toggleMenu(btn) {
+      const nav     = document.getElementById('main-nav');
+      const overlay = document.getElementById('nav-mobile-overlay');
+      const isOpen  = nav.classList.toggle('menu-open');
+      if (overlay) {
+        overlay.classList.toggle('open', isOpen);
+        overlay.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+      }
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      // Prevent body scroll while overlay is open
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+    function closeMenu() {
+      const nav     = document.getElementById('main-nav');
+      const overlay = document.getElementById('nav-mobile-overlay');
+      nav.classList.remove('menu-open');
+      if (overlay) { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); }
+      const btn = document.getElementById('mobile-toggle');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    // ===== GLASS DOCK MOUSE PROXIMITY GLOW =====
+    // Cursor position drives a warm radial catch-light across the dock surface,
+    // simulating the refraction you'd see through real backlit frosted glass.
+    (function initDockGlow() {
+      const dock = document.querySelector('.nav-glass-dock');
+      if (!dock || window.matchMedia('(hover: none)').matches) return;
+
+      dock.addEventListener('mousemove', (e) => {
+        const rect = dock.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width  * 100).toFixed(1);
+        const y = ((e.clientY - rect.top)  / rect.height * 100).toFixed(1);
+        dock.style.backgroundImage = `
+          radial-gradient(ellipse 55% 140% at ${x}% ${y}%,
+            rgba(243,235,221,0.11) 0%,
+            rgba(181,141,107,0.05) 40%,
+            transparent           72%),
+          linear-gradient(145deg,
+            rgba(243,235,221,0.11) 0%,
+            rgba(181,141,107,0.04) 30%,
+            transparent            60%),
+          linear-gradient(325deg,
+            rgba(28,20,17,0.22) 0%,
+            transparent          50%)
+        `;
+      });
+
+      dock.addEventListener('mouseleave', () => {
+        dock.style.backgroundImage = '';
+      });
+    })();
+
+    // ===== SCROLL REVEAL =====
+    function checkReveals() {
+      document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.9)
+          el.classList.add('visible');
+      });
+    }
+    setTimeout(checkReveals, 120);
+    window.addEventListener('resize', checkReveals, { passive: true });
+
+    // ===== SMOOTH SCROLL =====
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({ top: target.offsetTop - 100, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ===== BACK TO TOP =====
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  </script>
+
+</body>
+</html>
